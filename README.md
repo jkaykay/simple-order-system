@@ -6,7 +6,7 @@ A Django-based restaurant order management system.
 
 ### 1. Clone the repository
 ```bash
-git clone [<your-repo-url>]
+git clone https://github.com/jkaykay/simple-order-system
 ```
 
 ### 2. Create a virtual environment
