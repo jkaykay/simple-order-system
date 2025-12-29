@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="order-confirmation">
+  <h2>Confirm Your Order</h2>
+  <form method="post" action="{% url 'submit_order' %}">
+    {% csrf_token %}
+    <ul>
+      {% for item in items %}
+        <li>
+          {{ item.item.name }} - Quantity: {{ item.count }}
+          <button type="button" class="small-plus-btn" onclick="toggleNotesInput('{{ item.item.id }}')">+</button>
+          <input type="text" id="notes-{{ item.item.id }}" name="notes-{{ item.item.id }}" class="large-text-input" placeholder="Add notes..." style="display: none;">
+        </li>
+      {% endfor %}
+    </ul>
+    <label for="table">Table Number:</label>
+    <input type="number" id="table" name="table" required>
+    <button id="order-submit-button" type="submit">Submit Order</button>
+  </form>
+  <a href="{% url 'menu' %}">Go Back</a>
+</div>
+
+<script>
+  function toggleNotesInput(itemId) {
+    const input = document.getElementById(`notes-${itemId}`);
+    input.style.display = input.style.display === 'none' ? 'block' : 'none';
+  }
+</script>
+{% endblock %}

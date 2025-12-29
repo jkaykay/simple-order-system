@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+          {% block content %}
+          <div class="subheadings" style="margin-top: 20px;">
+            <p id="subheader">
+              Log In
+            </p>
+            <!--Text Flair 1-->
+          </div>
+
+          <div class="line"></div>
+
+
+          <a id="logginbutton" href="{% url "pin_login" %}">
+            <div id="loginButBox">
+              Login
+            </div>
+          </a>
+
+
+          <div class="line"></div>
+
+          <div class="para">
+            <!--Informative Task-->
+            <p class="passage">
+              <span style="font-weight: bold"> Event</span>: Event
+              <span class="lines">Please only send orders under your OWN name.</span>
+            </p>
+          </div>
+          {% endblock %}

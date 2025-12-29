@@ -1,0 +1,346 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>Restaurant - Menu</title>
+  <meta name="author" content="Jay Yang" />
+
+  <link rel="apple-touch-icon" sizes="57x57" href="{% static 'icons/apple-icon-57x57.png' %}">
+  <link rel="apple-touch-icon" sizes="60x60" href="{% static 'icons/apple-icon-60x60.png' %}">
+  <link rel="apple-touch-icon" sizes="72x72" href="{% static 'icons/apple-icon-72x72.png' %}">
+  <link rel="apple-touch-icon" sizes="76x76" href="{% static 'icons/apple-icon-76x76.png' %}">
+  <link rel="apple-touch-icon" sizes="114x114" href="{% static 'icons/apple-icon-114x114.png' %}">
+  <link rel="apple-touch-icon" sizes="120x120" href="{% static 'icons/apple-icon-120x120.png' %}">
+  <link rel="apple-touch-icon" sizes="144x144" href="{% static 'icons/apple-icon-144x144.png' %}">
+  <link rel="apple-touch-icon" sizes="152x152" href="{% static 'icons/apple-icon-152x152.png' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'icons/apple-icon-180x180.png' %}">
+  <link rel="icon" type="image/png" sizes="192x192"  href="{% static 'icons/android-icon-192x192.png' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'icons/favicon-32x32.png' %}">
+  <link rel="icon" type="image/png" sizes="96x96" href="{% static 'icons/favicon-96x96.png' %}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{% static 'icons/favicon-16x16.png' %}">
+  <link rel="manifest" href="{% static 'icons/manifest.json' %}">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="{% static 'icons/ms-icon-144x144.png' %}">
+  <meta name="theme-color" content="#ffffff">
+
+  <!--CSS Links-->
+  <link rel="stylesheet" type="text/css" href="{% static 'styles/layout.css' %}" />
+  <link rel="stylesheet" type="text/css" href="{% static 'styles/itemStyle.css' %}"/>
+
+  <!--Web Font Links-->
+  <!--Font: Outfit-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <!--Font: Nanum Gothic-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+  <div id="secondaryBoundary"></div> <!--White Div, Forced to Back Layer-->
+
+  <div id="mainBoundary"> <!--Main Content Goes In This DIV-->
+    <div class="hfBox" style="border-top: none"> <!--DIV Specific to Header + Footer-->
+      <header>
+        <div id="heade">
+
+          <!--Header Section 1: The Logo-->
+          <div id="mainLogoBox">
+            <div id="logoBox">
+
+              <!--Box for Logo Image-->
+              <a title="Home" href="{% url 'menu' %}" style="text-decoration: none;">
+                <!--IMG Link to Home-->
+                <h1 class="iconstyle">Restaurant</h1>
+              </a>
+
+            </div>
+          </div>
+
+          <!--Header Section 2: The Base Text-->
+          <div id="headerText">
+            <!--Text Link to Home-->
+            <a title="Home" href="{% url 'menu' %}" id="bannertext" style="text-decoration: none;">Restaurant - Order
+              System</a>
+                <p id="bannerText2">For Staff to send orders to the kitchen.</p>
+          </div>
+
+          <div class="clear"></div>
+        </div>
+      </header>
+    </div>
+
+    <main>
+      <div id="random">
+        <!--A Base Boundary Div-->
+        <div id="infoBox">
+          <!-- Main DIV for INFO-->
+
+
+          <div class="user-area">
+            <div class="user-display">
+              <p id="user-tag">User: <span style="color: brown;"> {{ request.user.username }} </span></p>
+            </div>
+
+            <div class="user-buttons">
+              <div class="user-orders">
+                <button class="user-button" onclick="location.href='{% url 'user_orders' %}'">My Orders</button>
+              </div>
+
+              <div class="user-logout">
+                <form method="post" action="{% url 'logout' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="user-button2">Logout</button>
+                </form>
+              </div>
+
+            </div>
+            <div class="clear"></div>
+          </div>
+
+          <div class="subheadings" style="margin-top: 20px;">
+            <p id="subheader">
+              Menu
+            </p>
+            <!--Text Flair 1-->
+          </div>
+
+          <div class="line"></div>
+
+          <div id="menuBox">
+            <form method="post" action="{% url 'order_confirmation' %}">
+              {% csrf_token %}
+
+              {% with mains_length=mains|length %}
+              {% with sides_length=sides|length %}
+              {% with drinks_length=drinks|length %}
+              {% with desserts_length=desserts|length %}
+
+              <!-- Mains Section -->
+              <p class="menuHeads">Mains</p>
+              <div class="line"></div>
+              {% for item in mains %}
+                <div class="menuRows">
+                  <div class="leftItem">
+                    <img class="productIMG" src="{{ item.image.url }}" />
+                  </div>
+                  <div class="details">
+                    <h4 class="itemName">{{ item.name }}</h4>
+                    <p class="itemDesc">
+                      {% if item.dietary_info %}
+                        {% with dietary_list=item.get_dietary_info %}
+                          {% for info in dietary_list %}
+                            {% for code, label in item.DIETARY_CHOICES %}
+                              {% if code == info %}
+                                {{ label }}{% if not forloop.parentloop.last %}, {% endif %}
+                              {% endif %}
+                            {% endfor %}
+                          {% endfor %}
+                        {% endwith %}
+                      {% endif %}
+                      <span style='display: block; font-weight: bold;'>£{{ item.price }}</span>
+                    </p>
+                  </div>
+                  <div class="tickerMain">
+                    <div class="tickerBox">
+                      {% with counter=forloop.counter0 %}
+                      <input type="hidden" name="item_id_{{ counter }}" value="{{ item.id }}">
+                      <button type="button" class="ticks" onclick="updateCount({{ counter }}, 1)">+</button>
+                      <div class="countBox">
+                        <p class="countNum" id="counter{{ counter }}">0</p>
+                        <input type="hidden" name="counter{{ counter }}" id="counter_input{{ counter }}" value="0">
+                      </div>
+                      <button type="button" class="ticks" onclick="updateCount({{ counter }}, -1)">-</button>
+                      {% endwith %}
+                    </div>
+                  </div>
+                  <div class="clear"></div>
+                </div>
+              {% endfor %}
+
+              <!-- REPASTE HERE -->
+              <!-- Sides Section -->
+              <br></br>
+              <p class="menuHeads">Sides</p>
+              <div class="line"></div>
+              {% for item in sides %}
+                <div class="menuRows">
+                  <div class="leftItem">
+                    <img class="productIMG" src="{{ item.image.url }}" />
+                  </div>
+                  <div class="details">
+                    <h4 class="itemName">{{ item.name }}</h4>
+                    <p class="itemDesc">
+                      {% if item.dietary_info %}
+                        {% with dietary_list=item.get_dietary_info %}
+                          {% for info in dietary_list %}
+                            {% for code, label in item.DIETARY_CHOICES %}
+                              {% if code == info %}
+                                {{ label }}{% if not forloop.parentloop.last %}, {% endif %}
+                              {% endif %}
+                            {% endfor %}
+                          {% endfor %}
+                        {% endwith %}
+                      {% endif %}
+                      <span style='display: block; font-weight: bold;'>£{{ item.price }}</span>
+                    </p>
+                  </div>
+                  <div class="tickerMain">
+                    <div class="tickerBox">
+                      {% with counter=forloop.counter0|add:mains_length %}
+                      <input type="hidden" name="item_id_{{ counter }}" value="{{ item.id }}">
+                      <button type="button" class="ticks" onclick="updateCount({{ counter }}, 1)">+</button>
+                      <div class="countBox">
+                        <p class="countNum" id="counter{{ counter }}">0</p>
+                        <input type="hidden" name="counter{{ counter }}" id="counter_input{{ counter }}" value="0">
+                      </div>
+                      <button type="button" class="ticks" onclick="updateCount({{ counter }}, -1)">-</button>
+                      {% endwith %}
+                    </div>
+                  </div>
+                  <div class="clear"></div>
+                </div>
+              {% endfor %}
+
+              <!-- Drinks Section -->
+              <br></br>
+              <p class="menuHeads">Drinks</p>
+              <div class="line"></div>
+              {% for item in drinks %}
+                <div class="menuRows">
+                  <div class="leftItem">
+                    <img class="productIMG" src="{{ item.image.url }}" />
+                  </div>
+                  <div class="details">
+                    <h4 class="itemName">{{ item.name }}</h4>
+                    <p class="itemDesc">
+                      {% if item.dietary_info %}
+                        {% with dietary_list=item.get_dietary_info %}
+                          {% for info in dietary_list %}
+                            {% for code, label in item.DIETARY_CHOICES %}
+                              {% if code == info %}
+                                {{ label }}{% if not forloop.parentloop.last %}, {% endif %}
+                              {% endif %}
+                            {% endfor %}
+                          {% endfor %}
+                        {% endwith %}
+                      {% endif %}
+                      <span style='display: block; font-weight: bold;'>£{{ item.price }}</span>
+                    </p>
+                  </div>
+                  <div class="tickerMain">
+                    <div class="tickerBox">
+                      {% with counter=forloop.counter0|add:mains_length|add:sides_length %}
+                      <input type="hidden" name="item_id_{{ counter }}" value="{{ item.id }}">
+                      <button type="button" class="ticks" onclick="updateCount({{ counter }}, 1)">+</button>
+                      <div class="countBox">
+                        <p class="countNum" id="counter{{ counter }}">0</p>
+                        <input type="hidden" name="counter{{ counter }}" id="counter_input{{ counter }}" value="0">
+                      </div>
+                      <button type="button" class="ticks" onclick="updateCount({{ counter }}, -1)">-</button>
+                      {% endwith %}
+                    </div>
+                  </div>
+                  <div class="clear"></div>
+                </div>
+              {% endfor %}
+
+              <!-- Desserts Section -->
+              <br></br>
+              <p class="menuHeads">Desserts</p>
+              <div class="line"></div>
+              {% for item in desserts %}
+                <div class="menuRows">
+                  <div class="leftItem">
+                    <img class="productIMG" src="{{ item.image.url }}" />
+                  </div>
+                  <div class="details">
+                    <h4 class="itemName">{{ item.name }}</h4>
+                    <p class="itemDesc">
+                      {% if item.dietary_info %}
+                        {% with dietary_list=item.get_dietary_info %}
+                          {% for info in dietary_list %}
+                            {% for code, label in item.DIETARY_CHOICES %}
+                              {% if code == info %}
+                                {{ label }}{% if not forloop.parentloop.last %}, {% endif %}
+                              {% endif %}
+                            {% endfor %}
+                          {% endfor %}
+                        {% endwith %}
+                      {% endif %}
+                      <span style='display: block; font-weight: bold;'>£{{ item.price }}</span>
+                    </p>
+                  </div>
+                  <div class="tickerMain">
+                    <div class="tickerBox">
+                      {% with counter=forloop.counter0|add:mains_length|add:sides_length|add:drinks_length %}
+                      <input type="hidden" name="item_id_{{ counter }}" value="{{ item.id }}">
+                      <button type="button" class="ticks" onclick="updateCount({{ counter }}, 1)">+</button>
+                      <div class="countBox">
+                        <p class="countNum" id="counter{{ counter }}">0</p>
+                        <input type="hidden" name="counter{{ counter }}" id="counter_input{{ counter }}" value="0">
+                      </div>
+                      <button type="button" class="ticks" onclick="updateCount({{ counter }}, -1)">-</button>
+                      {% endwith %}
+                    </div>
+                  </div>
+                  <div class="clear"></div>
+                </div>
+              {% endfor %}
+              <div class="line"></div>
+              <button type="submit" class="order-button">Place Order</button>
+
+              {% endwith %}
+              {% endwith %}
+              {% endwith %}
+              {% endwith %}
+            </form>
+          </div>
+
+          <div class="line"></div>
+
+          <div class="para">
+            <!--Informative Task-->
+            <p class="passage">
+              Thanks for your hard work! :)
+              <span class="lines"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <a title="Home" href="{% url 'menu' %}" style="text-decoration: none;">
+      <div class="hfBox">
+        <!--Footer box-->
+        <footer>
+            <p id="footinmy">Restaurant &copy; 2025</p>
+        </footer>
+      </div>
+    </a>
+  </div>
+
+  <script>
+    var clickAudio = new Audio("{% static 'sounds/soft.wav' %}");
+    function updateCount(id, change) {
+      var countElement = document.getElementById('counter' + id);
+      var inputElement = document.getElementById('counter_input' + id);
+      var count = parseInt(countElement.innerText) + change;
+      count = Math.max(0, count);
+      countElement.innerText = count;
+      inputElement.value = count;
+      clickAudio.play();
+    }
+  </script>
+
+</body>
+
+</html>

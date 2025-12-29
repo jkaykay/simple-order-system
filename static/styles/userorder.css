@@ -1,0 +1,226 @@
+.user-orders {
+  width: 94%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 15px; /* Reduced padding */
+}
+
+.order-category {
+  margin: 10px 0; /* Reduced margin */
+  padding: 8px; /* Reduced padding */
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+}
+
+.category-title {
+  font-family: 'Outfit', sans-serif;
+  color: #571604;
+  margin: 0 0 8px 0; /* Reduced margin */
+  font-size: 1.1em; /* Slightly smaller font size */
+  border-bottom: 1px solid #b46459;
+  padding-bottom: 4px; /* Reduced padding */
+}
+
+.orders-title {
+  font-family: 'Outfit', sans-serif;
+  color: #571604;
+  text-align: center;
+  margin-bottom: 20px; /* Reduced margin */
+  font-size: 1.5em; /* Slightly smaller font size */
+}
+
+.order-item.pending {
+  background-color: #fff;
+  border: 1px solid #b46459;
+  border-radius: 4px;
+  padding: 8px; /* Reduced padding */
+  margin: 8px 0; /* Reduced margin */
+}
+
+.order-block {
+  border: 2px solid #b46459;
+  border-radius: 8px;
+  padding: 12px; /* Reduced padding */
+  margin-bottom: 20px; /* Reduced margin */
+  background-color: #fcaba0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Reduced shadow */
+}
+
+.order-header {
+  background-color: #f8987c;
+  margin: -12px -12px 12px -12px; /* Reduced negative margin */
+  padding: 12px; /* Reduced padding */
+  border-radius: 6px 6px 0 0;
+  border-bottom: 2px solid #b46459;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.order-header h3 {
+  font-family: 'Outfit', sans-serif;
+  color: #571604;
+  margin: 0 0 8px 0; /* Reduced margin */
+  font-size: 1.3em; /* Slightly smaller font size */
+}
+
+.order-header p {
+  font-family: 'Nanum Gothic', sans-serif;
+  color: #773726;
+  margin: 4px 0; /* Reduced margin */
+  font-size: 0.9em; /* Slightly smaller font size */
+}
+
+.order-time {
+  font-size: 0.85em !important; /* Slightly smaller font size */
+  color: #8b4435 !important;
+}
+
+.item-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-name {
+  font-family: 'Outfit', sans-serif;
+  color: #571604;
+  font-weight: bold;
+  margin: 0;
+  font-size: 0.95em; /* Slightly smaller font size */
+}
+
+.item-quantity {
+  font-family: 'Nanum Gothic', sans-serif;
+  color: #773726;
+  margin: 0;
+  font-size: 0.9em; /* Slightly smaller font size */
+}
+
+.no-orders {
+  text-align: center;
+  font-family: 'Outfit', sans-serif;
+  color: #773726;
+  padding: 15px; /* Reduced padding */
+  background-color: #fcaba0;
+  border: 2px solid #b46459;
+  border-radius: 8px;
+}
+
+/* Animation for new orders */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.order-block {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.tableNum {
+  font-size: 25px;
+}
+
+
+.order-item.completed {
+  background-color: #c7999d; /* Light red for pending items */
+  border: 1px solid #6b484c;
+  color: #eed4d7;
+  border-radius: 4px;
+  padding: 8px; /* Reduced padding */
+  margin: 8px 0; /* Reduced margin */
+}
+
+.order-header-content {
+  flex: 1;
+}
+
+.delete-button {
+  background-color: #b4aead;
+  color: #181717;
+  border: 2px solid #5c5756;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.delete-button:hover {
+  background-color: #ddd8d6;
+}
+
+.edit-button {
+  background-color: #fcaba0;
+  border: 2px solid #b46459;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+}
+.edit-button:hover {
+  background-color: #f8d0c1;
+}
+
+.edit-order-form {
+  width: 94%;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 15px;
+  border: 2px solid #b46459;
+  border-radius: 8px;
+  background-color: #fcaba0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-family: 'Nanum Gothic', sans-serif;
+  box-sizing: border-box;
+}
+
+.edit-order-form label {
+  display: block;
+  font-family: 'Nanum Gothic', sans-serif;
+  font-size: 1em;
+  color: #571604;
+  margin-bottom: 8px;
+}
+
+.edit-order-form input[type="number"],
+.edit-order-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 2px solid #b46459;
+  border-radius: 4px;
+  background-color: #fffbea;
+  font-family: 'Nanum Gothic', sans-serif;
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+.edit-order-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.edit-order-form button {
+  width: 100%;
+  padding: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1em;
+  color: #fffbea;
+  background-color: #b46459;
+  border: 2px solid #571604;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.edit-order-form button:hover {
+  background-color: #8b4435;
+}

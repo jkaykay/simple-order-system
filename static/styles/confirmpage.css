@@ -1,0 +1,125 @@
+.order-confirmation {
+  width: 98%; /* Match the width of #mainBoundary */
+  max-width: 1200px; /* Set a reasonable max width */
+  margin: 20px auto; /* Center the content within #mainBoundary */
+  padding: 15px; /* Adjust padding to match other sections */
+  border: 2px solid #b46459;
+  border-radius: 8px;
+  background-color: #fcaba0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-family: 'Nanum Gothic', sans-serif;
+  box-sizing: border-box; /* Ensure padding and borders are included in width */
+}
+
+.order-confirmation h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5em; /* Slightly smaller font size for consistency */
+  color: #571604;
+  text-align: center;
+  margin-bottom: 15px; /* Adjust margin for consistency */
+}
+
+.order-confirmation ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0 0 15px 0; /* Adjust margin for consistency */
+}
+
+.order-confirmation ul li {
+  background-color: #fffbea;
+  border: 1px solid #b46459;
+  border-radius: 4px;
+  padding: 8px; /* Adjust padding for consistency */
+  margin: 8px 0; /* Adjust margin for consistency */
+  font-size: 1em;
+  color: #571604;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.order-confirmation form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.order-confirmation label {
+  font-family: 'Nanum Gothic', sans-serif;
+  font-size: 1em;
+  color: #571604;
+  margin-bottom: 8px; /* Adjust margin for consistency */
+}
+
+.order-confirmation input[type="number"] {
+  width: 90%; /* Match the width of other input fields */
+  max-width: 300px;
+  padding: 8px;
+  margin-bottom: 15px; /* Adjust margin for consistency */
+  border: 2px solid #b46459;
+  border-radius: 4px;
+  background-color: #fffbea;
+  font-family: 'Nanum Gothic', sans-serif;
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+#order-submit-button {
+  width: 90%; /* Match the width of other buttons */
+  max-width: 300px;
+  padding: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1em;
+  color: #fffbea;
+  background-color: #b46459;
+  border: 2px solid #571604;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#order-submit-button:hover {
+  background-color: #8b4435;
+}
+
+.order-confirmation a {
+  display: block;
+  text-align: center;
+  margin-top: 15px; /* Adjust margin for consistency */
+  font-family: 'Outfit', sans-serif;
+  font-size: 1em;
+  color: #571604;
+  text-decoration: none;
+}
+
+.order-confirmation a:hover {
+  text-decoration: none;
+}
+
+.small-plus-btn {
+  width: 25px; /* Smaller width */
+  height: 25px; /* Smaller height */
+  font-size: 0.8em; /* Smaller font size */
+  border: 2px solid #b46459;
+  border-radius: 50%; /* Circular button */
+  background-color: #fcaba0;
+  color: #571604;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.small-plus-btn:hover {
+  background-color: #f8d0c1;
+}
+
+.large-text-input {
+  width: 90%; /* Larger width */
+  max-width: 500px; /* Set a reasonable max width */
+  padding: 10px; /* Larger padding */
+  margin-top: 10px; /* Add spacing above */
+  border: 2px solid #b46459;
+  border-radius: 4px;
+  background-color: white;
+  font-family: 'Nanum Gothic', sans-serif;
+  font-size: 1em;
+  display: block; /* Ensure it takes up its own line */
+  outline: none;
+}

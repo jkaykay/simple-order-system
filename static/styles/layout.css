@@ -1,0 +1,378 @@
+html, body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 400px;
+  background: #fAE9AD;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 3000px;
+  margin: 0 auto;
+  padding: 0;
+  position: relative;
+}
+
+#secondaryBoundary {
+  position: fixed;
+  top: 0;
+  left: 1%;
+  width: 98%;
+  height: 100vh;
+  margin: 0 auto;
+  background: white;
+  border: 2px solid #773726;
+  box-sizing: border-box;
+  z-index: 0;
+}
+
+#mainBoundary {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/*---------------------------------------------------------*/
+.hfBox {
+  /* DIV shared by the Header and Footer */
+  width: 100%;
+  margin: 0 auto;
+  padding: 1px;
+  background: #F08375;
+  border: 2px solid #a83113;
+  /*Minor border for the subconcious variation*/
+  box-sizing: border-box;
+}
+
+#heade {
+  width: 100%;
+  max-width: 3000px;
+  margin: 0 auto;
+  display: flex;
+}
+
+#mainLogoBox {
+  max-width: 100px;
+  margin: 5px;
+  float: left;
+  align-items: center;
+  vertical-align: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+}
+
+#logoBox {
+  display: flex;
+  height: 100%;
+  background: #f8ad8f;
+  margin: 0 auto;
+  align-items: center;
+  vertical-align: center;
+  box-sizing: border-box;
+  border: 2px solid #a83113;
+  border-radius: 8px 8px 8px 8px;
+  overflow: hidden;
+}
+
+.iconstyle {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+#headerText {
+  /* Header Div + (Details Txt) */
+  width: 65%;
+  vertical-align: top;
+  padding-left: 15px;
+  /*Offset for space between logo and text*/
+  padding-top: 5px;
+  user-select: none;
+  /*Unselectable*/
+  display: inline-block;
+  color: #fffbea;
+  font-family: "Outfit", sans-serif;
+}
+
+#bannertext {
+  /*Main Page Heading*/
+  font-size: 32px;
+  letter-spacing: 1px;
+  /*Increase space betwen characters*/
+  margin: 0px;
+  color: #FFFBEA;
+  text-shadow: 3px 3px #a83113;
+  /*Text shadow for pop*/
+}
+
+#bannerText2 {
+  /*Address*/
+  font-size: 18px;
+  margin-top: 16px;
+  font-family: "Nanum Gothic", sans-serif;
+}
+
+/*DIV to clear previous floats*/
+.clear {
+  clear: both;
+  height: 0px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+footer {
+  text-align: center;
+  user-select: none;
+}
+
+#footinmy {
+  /*Homes R US*/
+  font-family: "Outfit", sans-serif;
+  font-size: 18px;
+  color: #fffbea;
+}
+
+#copyright {
+  /*copyright symbol td*/
+  font-family: "Nanum Gothic", sans-serif;
+  font-size: 26px;
+  color: #fffbea;
+  margin: 0;
+}
+
+#year {
+  /*2024*/
+  font-family: "Nanum Gothic", sans-serif;
+  font-size: 24px;
+  color: #fffbea;
+}
+
+
+/*---------------------------------------------------------*/
+#random {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 auto;
+}
+
+#infoBox {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 98%;
+  margin: 0 auto;
+  position: relative;
+}
+
+
+/*---------------------------------------------------------*/
+.subheadings {
+  /*DIV class forsub headings*/
+  width: 94%;
+  height: 100%;
+  margin: 0 auto;
+  margin-bottom: 5px;
+  box-sizing: border-box;
+}
+
+#subheader {
+  /*Text on the Left*/
+  font-size: 26px;
+  font-family: "Nanum Gothic", sans-serif;
+  color: #571604;
+  top: 0px;
+  margin: 0;
+  margin-left: 10px;
+  user-select: none;
+}
+
+#subheader2 {
+  /*Text on the Right*/
+  font-size: 26px;
+  font-family: "Nanum Gothic", sans-serif;
+  text-align: right;
+  color: #571604;
+  top: 0px;
+  margin: 0 auto;
+  margin-bottom: 2px;
+  padding-top: 2px;
+  user-select: none;
+}
+
+/*---------------------------------------------------------*/
+.line {
+  /*DIV that is used as, basically, a segmenting line*/
+  width: 94%;
+  height: 2px;
+  background: #a83113;
+  margin: 5px auto;
+}
+
+.para {
+  /*DIV*/
+  width: 90%;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.passage {
+  /*p element*/
+  font-family: "Nanum Gothic", sans-serif;
+  font-size: 18px;
+  text-align: center;
+  margin: 20px auto;
+  color: #571604;
+  user-select: none;
+}
+
+.lines {
+  display: block;
+  margin: 20px;
+}
+
+/* ---------------------------------------------------------- */
+
+#loginBox {
+  display: block;
+  box-sizing: border-box;
+  margin: 0 auto;
+  width: 94%;
+  animation: fadeInAnimation ease 1.5s;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fadeInAnimation {
+  0% {
+    opacity: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  100% {
+    opacity: 1;
+    margin-top: 80px;
+    margin-bottom: 80px;
+  }
+}
+
+#formBox {
+  border:2px solid #a83113;
+  background-color: #f8ad8f;
+  box-sizing: border-box;
+  border-radius: 5px 5px 5px 5px;
+
+  width: 75%;
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow:inset -3px -3px 6px #e47755, inset 4px 4px 8px rgb(255, 240, 240);
+}
+
+.formLabels{
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  margin: 10px auto;
+  width: 90%;
+  color:#571604;
+  user-select: none;
+}
+
+.login-form-field{
+  display: block;
+  box-sizing: border-box;
+  border: 2px solid #d84b28;
+  border-radius: 6px 6px 6px 6px;
+  width: 90%;
+  height: 38px;
+  margin: 10px auto;
+  background-color: #FFFBEA;
+
+  font-family: 'Nanum Gothic', sans-serif;
+  letter-spacing: 0.001em;
+}
+
+.login-form-field:focus {
+  outline: 2px solid rgb(100, 20, 34);
+}
+
+#submitBox{
+  display: flex;
+  width: 90%;
+  margin: 10px auto;
+  margin-top: 20px;
+  margin-bottom: 0;
+  justify-content: right;
+}
+
+#login-form-submit{
+  width: 33%;
+  max-width: 200px;
+  height: 38px;
+  margin: 0;
+  border: 2px solid #d84b28;
+  border-radius: 6px 6px 6px 6px;
+  background-color: #dd7758;
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  color:#2b1605;
+}
+
+#login-form-submit:hover {
+  background-color: #f8ad8f;
+  color:#743a0a;
+}
+
+#login-error-msg-holder {
+  user-select: none;
+  width: 90%;
+  margin: 10px auto;
+  font-family: "Nanum Gothic", sans-serif;
+  color: red;
+  font-weight: bold;
+  text-align: center;
+}
+
+#logginbutton {
+  padding: 30px auto;
+  text-decoration: none;
+  text-align: center;
+}
+
+#loginButBox {
+  text-decoration: none;
+  text-align: center;
+  margin: 20px auto;
+  width: 40%;
+  max-width: 800px;
+  min-width: 250px;
+  box-sizing: border-box;
+  border: 2px solid #d84b28;
+  border-radius: 3px 3px 3px 3px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 32px;
+  background-color: #dd7758;
+  cursor: pointer;
+  color:#2b1605;
+}
+
+#loginButBox:hover {
+  background-color: #f8ad8f;
+  color:#743a0a;
+}

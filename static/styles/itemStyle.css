@@ -1,0 +1,275 @@
+#menuBox {
+    border: 2px solid rgb(158, 84, 15);
+    border-radius: 5px 5px 5px 5px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    width: 94%;
+    max-width: 700px;
+    padding: 10px; 
+    background-color: #FFFBEA;
+    animation: fadeInAnimation ease 1.5s;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+  }
+  
+  @keyframes fadeInAnimation {
+    0% {
+      opacity: 0;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+  
+    100% {
+      opacity: 1;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+  }
+
+.menuHeads {
+  width: 100%;
+  max-width: 600px;
+  margin: 5px auto;
+  font-family: "Nanum Gothic", sans-serif;
+  font-size: 20px;
+}
+
+.itemBoxes {
+  text-decoration: none;
+}
+
+.menuRows {
+  display: flex;
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+  border-radius: 10px 10px 10px 10px ;
+  background-color: white;
+  margin: 15px auto;
+  overflow: hidden;
+  box-shadow: 2px 2px 4px #8d8976;
+  user-select: none;
+}
+
+.leftItem {
+  display:flex;
+  width: 30%;
+  border: 4px solid rgb(158, 84, 15);
+  background-color: rgb(212, 152, 112);
+  border-left: none;
+  border-top: none;
+  border-bottom: none;
+  box-sizing: border-box;
+  float: left;
+  justify-content: center;
+  align-items: center;
+  /* box-shadow: 1px 0px 4px rgb(85, 29, 29); */
+}
+
+.productIMG {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  -webkit-user-drag: none;
+}
+
+
+.details {
+  width: 60%;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  margin: 0;
+  max-width: 66%;
+  padding: 10px;
+}
+
+.itemName {
+  margin: 0;
+  margin-bottom: 5px;
+  font-size: 100%;
+  font-family: 'Outfit', sans-serif;
+  text-decoration: underline;
+  color: rgb(43, 29, 4);
+}
+
+.itemDesc {
+  margin: 0;
+  font-size: 15px;
+  color: rgb(43, 29, 4);
+  font-family: 'Nanum Gothic', sans-serif;
+  font-style: italic;  /* Makes dietary info stand out */
+}
+
+.tickerMain {
+  display: flex;
+  width: 10%;
+  align-items: center;
+  vertical-align: center;
+  margin: 0 auto;
+  box-sizing: border-box;
+  border-left: 1px solid grey;
+  background-color: rgb(223, 182, 144)
+}
+
+.tickerBox {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.ticks {
+  box-sizing: border-box;
+  display: block;
+  margin: 2px auto;
+  margin-top: 50%;
+  margin-bottom: 50%;
+  width: 80%;
+  aspect-ratio: 1 / 1;
+  border-radius: 25px 25px 25px 25px;
+  border: 2px solid rgb(221, 101, 101);
+  background-color: rgb(245, 160, 160);
+  box-shadow: 2px 2px 2px grey, inset 2px 2px 2px rgb(255, 209, 209);
+
+  user-select: none;
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+}
+
+.ticks:active{
+  background-color: rgb(231, 150, 150);
+  box-shadow: none;
+  box-shadow: inset 2px 2px 2px grey, inset -4px -4px 8px rgb(245, 160, 160);;
+}
+
+
+.countBox {
+  display: flex;
+  width: 80%;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  margin: 2px auto;
+  border: 2px solid rgb(221, 101, 101);
+  text-align: center;
+  align-items: center;
+  background-color: white;
+  border-radius: 3px 3px 3px 3px;
+  box-shadow: inset 2px 2px 2px rgb(185, 185, 185);
+
+  user-select: none;
+  font-family: 'Outfit', sans-serif;
+  font-size: large auto;
+}
+
+.countNum {
+  margin: 0 auto;
+}
+
+.user-area {
+  display: flex;
+  width: 90%;
+  border: 2px solid rgb(158, 84, 15);
+  background-color: #FFFBEA;
+  border-radius: 0px 0px 8px 8px;
+  border-top: none;
+  box-sizing: border-box;
+  margin: 5px auto;
+  margin-top: 0;
+  align-items: center;
+  vertical-align: center;
+}
+
+.user-display {
+  float: left;
+  width: 49%;
+  box-sizing: border-box;
+  margin: 2px;
+}
+
+#user-tag {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  margin: 0 auto;
+  text-align: center;
+  color: #773726;
+}
+
+.user-buttons {
+  float: right;
+  width: 49%;
+  height: 100%;
+  /* aspect-ratio: 10 / 1; */
+  box-sizing: border-box;
+  margin: 2px;
+}
+
+.user-orders {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.user-logout {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.user-button {
+  width: 100%;
+  box-sizing: border-box;
+  color: #773726;
+  font-size: 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  border: 2px solid #b46459;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  background-color: #fcaba0;
+  padding: 10px 20px;
+  margin: 2px auto;
+}
+
+.user-button:hover {
+  background-color: #f8d0c1;
+}
+
+.user-button2 {
+  width: 100%;
+  box-sizing: border-box;
+  color: #181717;
+  font-size: 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  border: 2px solid #5c5756;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  background-color: #b4aead;
+  padding: 10px 20px;
+  margin: 2px auto;
+}
+
+.user-button2:hover {
+  background-color: #ddd8d6;
+}
+
+.order-button {
+  width: 100%;
+  box-sizing: border-box;
+  color: #773726;
+  font-size: 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  border: 2px solid #b46459;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  background-color: #fcaba0;
+  padding: 10px 20px;
+  margin: 2px auto;
+  margin-top: 10px;
+}
+
+.order-button:hover {
+  background-color: #f8d0c1;
+}

@@ -1,0 +1,121 @@
+<div class="manage-orders">
+    <!-- Mains Section -->
+    <div class="type-section">
+      <h3 class="type-header">Mains</h3>
+      <div class="orders-table">
+        <div class="table-header">
+          <span class="col-item">Item</span>
+          <span class="col-count">Quantity</span>
+          <span class="col-notes">Notes</span>
+          <span class="col-user">Staff</span>
+          <span class="col-table">Table</span>
+          <span class="col-status">Status</span>
+        </div>
+        {% for order in organized_orders.mains %}
+          <div class="order-row {% if order.status %}completed{% else %}pending{% endif %}">
+            <span class="col-item">{{ order.itemid.name }}</span>
+            <span class="col-count">x{{ order.count }}</span>
+            <span class="col-notes">{{ order.notes|default:"" }}</span>
+            <span class="col-user">{{ order.username }}</span>
+            <span class="col-table">{{ order.table }}</span>
+            <form method="post" action="{% url 'toggle_order_status' order.id %}" class="col-status">
+              {% csrf_token %}
+              <button type="submit" class="status-toggle {% if order.status %}completed{% else %}pending{% endif %}">
+                {{ order.status|yesno:"Mark Pending,Mark Complete" }}
+              </button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  
+    <!-- Sides Section -->
+    <div class="type-section">
+      <h3 class="type-header">Sides</h3>
+      <div class="orders-table">
+        <div class="table-header">
+          <span class="col-item">Item</span>
+          <span class="col-count">Quantity</span>
+          <span class="col-notes">Notes</span>
+          <span class="col-user">Staff</span>
+          <span class="col-table">Table</span>
+          <span class="col-status">Status</span>
+        </div>
+        {% for order in organized_orders.sides %}
+          <div class="order-row {% if order.status %}completed{% else %}pending{% endif %}">
+            <span class="col-item">{{ order.itemid.name }}</span>
+            <span class="col-count">x{{ order.count }}</span>
+            <span class="col-notes">{{ order.notes|default:"" }}</span>
+            <span class="col-user">{{ order.username }}</span>
+            <span class="col-table">{{ order.table }}</span>
+            <form method="post" action="{% url 'toggle_order_status' order.id %}" class="col-status">
+              {% csrf_token %}
+              <button type="submit" class="status-toggle {% if order.status %}completed{% else %}pending{% endif %}">
+                {{ order.status|yesno:"Mark Pending,Mark Complete" }}
+              </button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  
+    <!-- Drinks Section -->
+    <div class="type-section">
+      <h3 class="type-header">Drinks</h3>
+      <div class="orders-table">
+        <div class="table-header">
+          <span class="col-item">Item</span>
+          <span class="col-count">Quantity</span>
+          <span class="col-notes">Notes</span>
+          <span class="col-user">Staff</span>
+          <span class="col-table">Table</span>
+          <span class="col-status">Status</span>
+        </div>
+        {% for order in organized_orders.drinks %}
+          <div class="order-row {% if order.status %}completed{% else %}pending{% endif %}">
+            <span class="col-item">{{ order.itemid.name }}</span>
+            <span class="col-count">x{{ order.count }}</span>
+            <span class="col-notes">{{ order.notes|default:"" }}</span>
+            <span class="col-user">{{ order.username }}</span>
+            <span class="col-table">{{ order.table }}</span>
+            <form method="post" action="{% url 'toggle_order_status' order.id %}" class="col-status">
+              {% csrf_token %}
+              <button type="submit" class="status-toggle {% if order.status %}completed{% else %}pending{% endif %}">
+                {{ order.status|yesno:"Mark Pending,Mark Complete" }}
+              </button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  
+    <!-- Desserts Section -->
+    <div class="type-section">
+      <h3 class="type-header">Desserts</h3>
+      <div class="orders-table">
+        <div class="table-header">
+          <span class="col-item">Item</span>
+          <span class="col-count">Quantity</span>
+          <span class="col-notes">Notes</span>
+          <span class="col-user">Staff</span>
+          <span class="col-table">Table</span>
+          <span class="col-status">Status</span>
+        </div>
+        {% for order in organized_orders.desserts %}
+          <div class="order-row {% if order.status %}completed{% else %}pending{% endif %}">
+            <span class="col-item">{{ order.itemid.name }}</span>
+            <span class="col-count">x{{ order.count }}</span>
+            <span class="col-notes">{{ order.notes|default:"" }}</span>
+            <span class="col-user">{{ order.username }}</span>
+            <span class="col-table">{{ order.table }}</span>
+            <form method="post" action="{% url 'toggle_order_status' order.id %}" class="col-status">
+              {% csrf_token %}
+              <button type="submit" class="status-toggle {% if order.status %}completed{% else %}pending{% endif %}">
+                {{ order.status|yesno:"Mark Pending,Mark Complete" }}
+              </button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>

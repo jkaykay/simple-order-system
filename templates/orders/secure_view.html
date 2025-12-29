@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Page</title>
+</head>
+<body>
+    <h1>Welcome to the Secure Page</h1>
+    <p>You are logged in as {{ request.user.username }}.</p>
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</body>
+</html>

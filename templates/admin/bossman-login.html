@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <title>Restaurant - Order System</title>
+  <meta name="author" content="Jay Yang" />
+
+  <link rel="apple-touch-icon" sizes="57x57" href="{% static 'icons/apple-icon-57x57.png' %}">
+  <link rel="apple-touch-icon" sizes="60x60" href="{% static 'icons/apple-icon-60x60.png' %}">
+  <link rel="apple-touch-icon" sizes="72x72" href="{% static 'icons/apple-icon-72x72.png' %}">
+  <link rel="apple-touch-icon" sizes="76x76" href="{% static 'icons/apple-icon-76x76.png' %}">
+  <link rel="apple-touch-icon" sizes="114x114" href="{% static 'icons/apple-icon-114x114.png' %}">
+  <link rel="apple-touch-icon" sizes="120x120" href="{% static 'icons/apple-icon-120x120.png' %}">
+  <link rel="apple-touch-icon" sizes="144x144" href="{% static 'icons/apple-icon-144x144.png' %}">
+  <link rel="apple-touch-icon" sizes="152x152" href="{% static 'icons/apple-icon-152x152.png' %}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'icons/apple-icon-180x180.png' %}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{% static 'icons/android-icon-192x192.png' %}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'icons/favicon-32x32.png' %}">
+  <link rel="icon" type="image/png" sizes="96x96" href="{% static 'icons/favicon-96x96.png' %}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{% static 'icons/favicon-16x16.png' %}">
+  <link rel="manifest" href="{% static 'icons/manifest.json' %}">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="{% static 'icons/ms-icon-144x144.png' %}">
+  <meta name="theme-color" content="#ffffff">
+
+  <!--CSS Links-->
+  <link rel="stylesheet" type="text/css" href="{% static 'styles/layout.css' %}" />
+
+  <!--Web Font Links-->
+  <!--Font: Outfit-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <!--Font: Nanum Gothic-->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div id="secondaryBoundary"></div> <!--White Div, Forced to Back Layer-->
+
+  <div id="mainBoundary"> <!--Main Content Goes In This DIV-->
+    <div class="hfBox" style="border-top: none"> <!--DIV Specific to Header + Footer-->
+      <header>
+        <div id="heade">
+
+          <!--Header Section 1: The Logo-->
+          <div id="mainLogoBox">
+            <div id="logoBox">
+
+              <!--Box for Logo Image-->
+              <a title="Home" href="" style="text-decoration: none;">
+                <!--IMG Link to Home-->
+                <h1 class="iconstyle">Restaurant</h1>
+              </a>
+
+            </div>
+          </div>
+
+          <!--Header Section 2: The Base Text-->
+          <div id="headerText">
+            <!--Text Link to Home-->
+            <a title="Home" href="" id="bannertext" style="text-decoration: none;">Restaurant - Order
+              System</a>
+            <p id="bannerText2">For Staff to send orders to the kitchen.</p>
+          </div>
+
+          <div class="clear"></div>
+        </div>
+      </header>
+    </div>
+
+    <main>
+      <div id="random">
+        <!--A Base Boundary Div-->
+        <div id="infoBox">
+          <!-- Main DIV for INFO-->
+
+          <div class="subheadings" style="margin-top: 20px;">
+            <p id="subheader">
+              Admin Login
+            </p>
+          </div>
+          
+          <div class="line"></div>
+          
+          <div id="loginBox">
+            <div id="formBox">
+              <form method="post" id="login_form">
+                {% csrf_token %}
+                
+                <label for="id_username" class="formLabels">Username</label>
+                <input type="text" name="username" id="id_username" class="login-form-field" required>
+          
+                <label for="id_password" class="formLabels">Password</label>
+                <input type="password" name="password" id="id_password" class="login-form-field" required>
+          
+                <input type="hidden" name="next" value="{{ next }}">
+          
+                <div id="submitBox">
+                  <input type="submit" value="Login" id="login-form-submit">
+                </div>
+              </form>
+          
+              <div id="login-error-msg-holder">
+                {% if form.errors %}
+                <p id="login-error-msg">Invalid credentials.</p>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          
+          <div class="line"></div>
+
+          <div class="para">
+            <!--Informative Task-->
+            <p class="passage">
+              <span style="font-weight: bold">Only Administrators Can Access This Page.</span>
+              <span class="lines">Please contact the admin if you need access to this page.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <a title="Home" href="" style="text-decoration: none;">
+      <div class="hfBox">
+        <!--Footer box-->
+        <footer>
+          <p id="footinmy">Restaurant &copy; 2025</p>
+        </footer>
+      </div>
+    </a>
+  </div>
+
+</body>
+
+</html>

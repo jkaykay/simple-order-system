@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<form class="edit-order-form" method="post">
+    {% csrf_token %}
+    <label for="count">Count:</label>
+    <input type="number" id="count" name="count" value="{{ order.count }}">
+    
+    <label for="notes">Notes:</label>
+    <textarea id="notes" name="notes">{{ order.notes }}</textarea>
+    
+    <button type="submit">Save</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,257 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}Restaurant Administration Panel{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}">Restaurant Administration Panel</a>
+</h1>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    :root {
+        --primary: #b46459;
+        --secondary: #773726;
+        --accent: #571604;
+        --primary-fg: #FFFBEA;
+        --body-fg: #571604;
+        --body-bg: #fcaba0;
+        --header-color: #fffbea;
+        --link-color: #571604;
+        --link-hover-color: #773726;
+    }
+
+    /* Main Layout */
+    body {
+        background: var(--body-bg);
+        font-family: 'Nanum Gothic', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    #container {
+
+        display: flex;
+        flex-direction: column;
+
+        margin: 0 auto;
+        max-width: 1400px;
+        width: 95%;
+        flex-grow: 1; /* Allow the container to grow with content */
+        box-sizing: border-box;
+    }
+
+    #main {
+        background: white;
+        border-right: 2px solid var(--secondary);
+        border-left: 2px solid var(--secondary);
+    }
+    /* Header Styling */
+    #header {
+        background: var(--primary);
+        border-bottom: 3px solid var(--accent);
+        padding: 15px;
+    }
+
+    #branding h1 {
+        color: var(--header-color);
+        font-family: 'Outfit', sans-serif;
+        font-size: 28px;
+        text-shadow: 2px 2px var(--accent);
+        margin: 0;
+        padding: 0;
+        letter-spacing: 1px;
+    }
+
+    #branding h1 a:link, #branding h1 a:visited {
+        color: var(--header-color);
+        text-decoration: none;
+    }
+/*
+
+
+    /* Link Styling */
+    a:link, a:visited {
+        color: var(--link-color);
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: var(--link-hover-color);
+        text-decoration: underline;
+    }
+
+    /* Breadcrumbs Styling */
+    .breadcrumbs {
+
+        padding: 10px 15px;
+        color: var(--body-fg);
+        font-size: 14px;
+        border-bottom: 2px solid var(--accent);
+        margin: 0;
+    }
+
+    div.breadcrumbs a {
+        color: var(--link-color);
+    }
+
+    div.breadcrumbs a:hover {
+        color: var(--link-hover-color);
+    }
+
+    /* Content Area */
+    #content {
+        padding: 15px;
+    }
+
+    /* Module Styling */
+    .module {
+        background: white;
+        border: 1px solid var(--secondary);
+        border-radius: 6px;
+        margin-bottom: 20px;
+        overflow: hidden;
+    }
+
+    .module h2, .module caption {
+        background: var(--secondary);
+        color: var(--primary-fg);
+        font-family: 'Outfit', sans-serif;
+        padding: 12px 15px;
+        margin: 0;
+        font-size: 16px;
+    }
+
+    /* Form Styling */
+    .form-row {
+        padding: 8px 12px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .form-row label {
+        color: var(--body-fg);
+        font-weight: bold;
+    }
+
+    /* Button Styling */
+    .button, input[type=submit], input[type=button], .submit-row input, a.button {
+        background: var(--secondary);
+        color: var(--primary-fg);
+        border: 2px solid var(--accent);
+        border-radius: 6px;
+        padding: 10px 15px;
+        font-family: 'Outfit', sans-serif;
+        cursor: pointer;
+        text-transform: uppercase;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+    .button:hover, input[type=submit]:hover, input[type=button]:hover {
+        background: var(--primary);
+        color: var(--body-fg);
+    }
+
+    /* Table Styling */
+    thead th {
+        background: var(--secondary);
+        color: var(--primary-fg);
+        font-family: 'Outfit', sans-serif;
+    }
+
+    tr:nth-child(even) {
+        background: #fffbea;
+    }
+
+    #changelist table {
+        border: 1px solid var(--secondary);
+        border-radius: 4px;
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+        margin: 15px 0;
+    }
+
+    #changelist table thead th {
+        background: var(--secondary);
+        color: var(--primary-fg);
+        font-family: 'Outfit', sans-serif;
+        padding: 12px;
+        font-size: 14px;
+        border-bottom: 2px solid var(--accent);
+    }
+
+    #changelist table tbody tr:nth-child(even) {
+        background-color: #fff5f3;
+    }
+
+    #changelist table tbody tr:hover {
+        background-color: #fcebe8;
+    }
+
+    /* Dashboard Styling */
+    .dashboard .module table td {
+        padding: 12px;
+    }
+
+    .dashboard .module table th {
+        font-family: 'Outfit', sans-serif;
+        color: var(--body-fg);
+    }
+
+    /* Messages Styling */
+    .messagelist {
+        margin: 0 0 15px 0;
+        padding: 0;
+    }
+
+    .messagelist li {
+        padding: 12px 15px;
+        margin: 0 0 10px 0;
+        border-radius: 4px;
+        font-family: 'Nanum Gothic', sans-serif;
+    }
+
+    #content-related {
+        background: #F08375; /* Match the rest of the project */
+        border-radius: 8px;
+        margin-bottom: 20px;
+        color: var(--primary-fg); /* Light cream text */
+        font-family: 'Nanum Gothic', sans-serif;
+        border: 2px solid var(--secondary); /* Dark brown border */
+    }
+
+    #content-related div {
+        border: none;
+    }
+
+
+    input[type="checkbox"] {
+        accent-color: #fcaba0; /* Light pink color */
+        width: 13px; /* Optional: Adjust size */
+        height: 13px; /* Optional: Adjust size */
+    }
+
+    .changelist-filter{
+        background: var(--secondary);
+        color: var(--primary-fg);
+        padding: 10px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+    }
+
+    
+</style>
+{% endblock %}
+
+{% block extrahead %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap" rel="stylesheet">
+{% endblock %}
